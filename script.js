@@ -24,3 +24,32 @@ card.style.transform="translateY(40px)";
 card.style.transition="0.8s";
 
 });
+function setLanguage(lang){
+
+const elements=document.querySelectorAll("[data-fr]");
+
+elements.forEach(el=>{
+
+if(el.tagName=="INPUT"){
+
+el.placeholder=el.dataset[lang];
+
+}else{
+
+el.innerHTML=el.dataset[lang];
+
+}
+
+});
+
+localStorage.setItem("language",lang);
+
+}
+
+window.onload=()=>{
+
+const lang=localStorage.getItem("language") || "fr";
+
+setLanguage(lang);
+
+};
